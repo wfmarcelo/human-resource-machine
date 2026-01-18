@@ -1,0 +1,8 @@
+-- HUMAN RESOURCE MACHINE -- 
+-- YEAR 02: BUSY MAIL ROOM --
+
+-- SIZE OPTIMIZED --
+start:
+  INBOX
+  OUTBOX
+  JUMP start
