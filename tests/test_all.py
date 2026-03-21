@@ -26,23 +26,26 @@ def test_all_solutions():
         try:
             program = HRM.parse(asm_code)
             level_info = HRM.level(level_id)
-            example = level_info['examples'][0]
-
-            result = program.runlevel(level_id)
-
-            steps = len(list(program.iter(example['inbox'])))
-            print(program)
-            size = len(program.prog)
-
-            is_correct = result == example['outbox']
-            size_ok = size <= level_info['challenge']['size']
-            seep_ok = steps <= level_info['challenge']['speed']
-
-            status = " PASS" if is_correct else " FAIL"
-            size_str = f"{size}/{level_info['challenge']['size']}"
-            speed_str = f"{steps}/{level_info['challenge']['speed']}"
-
-            print(f"{filename:<20} | {status:<8} | {size_str:<8} | {speed_str:<8}")
+            examples = enumerate(level_info['examples'])
+            print(level_info)
+            
+            for ex, example in examples:
+               result = program.runlevel(level_id, ex)
+               print(result)
+               print(example)
+               steps = len(list(program.iter(example['inbox'], level_info['floor'])))
+               # print(program)
+               size = len(program.prog)
+               #
+               is_correct = result == example['outbox']
+               size_ok = size <= level_info['challenge']['size']
+               seep_ok = steps <= level_info['challenge']['speed']
+               #
+               status = " PASS" if is_correct else " FAIL"
+               size_str = f"{size}/{level_info['challenge']['size']}"
+               speed_str = f"{steps}/{level_info['challenge']['speed']}"
+               #
+               print(f"{filename:<20} | {status:<8} | {size_str:<8} | {speed_str:<8}")
 
         except Exception as e:
             print(f"{filename:<20} | ERROR: {str(e)}")
